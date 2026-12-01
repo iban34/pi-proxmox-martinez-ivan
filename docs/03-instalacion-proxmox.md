@@ -198,8 +198,19 @@ Realizar comandos de comprobacion pero con nuevo nombre:
 
 (Captura de pantalla con proceso en 4-3.7 Comandos con nuevo nombre)
 
+- Nuevo reparto de recursos:
+
+
+| Elemento | CPU/vCPU | RAM | Disco | Justificacion |
+|---|---|---|---|---|
+| Proxmox | 2 Nucleos | 2 GB | 10 GB | Es lo que mas recursos debe tener ya que es lo que gestiona todo lo demas |
+| srv-aso | 1 Nucleo | 2 GB +- | 10 GB | Es lo minimo necesario para que funcione y poco mas, no hay necesidad para mas |
+| cli-linux | 1 Nucleo | 2 GB +- | 10 GB | Es lo minimo necesario para que funcione y poco mas, no hay necesidad para mas |
+| Plantilla, ISOs y copias | No aplica | No aplica | 30 GB + 20 GB| Deberia guardar una copia de todo lo demas asique como minimo debe tener el almacenamiento de los 3 juntos, se ha añadido un disco secundario para copias de seguridad de 20 GB|
+| Margen de operacion | 0 | 0 +- | 20 GB | |
+
 ## Evidencias
-Captura de proxmox funcionando y configuracion en evidencias-03-Intalacion-Proxmox.
+Captura de proxmox funcionando y configuracion en evidencias-03-Instalacion-Proxmox.
 
 ## Conclusion
 Maquian virtual configurada con proxmox instalado y a la espera de empezar paso 4.
