@@ -74,6 +74,16 @@ las evidencias utiles; evita frases generales como "he trabajado en Proxmox".
 - Incidencias y solucion o estado pendiente:
 - Siguiente paso: Terminar fase 4.
 
+## Sesion 08 - 1/12
+
+- Objetivo: Creacion y configuracion de almacenamiento adicional para backups.
+- Acciones realizadas: Configurar un directorio para backups en disco principal y montaje de nuevo disco para copias de disco enteras.
+- Decisiones y motivos: No he tomado ninguna decision.
+- Pruebas y resultados: Todos los comandos de antes de despues sobre las comprobaciones de funcionamiento de los discos estan en Evicencias (Punto 4)
+- Documentos o evidencias: [Instalacion Proxmox](03-instalacion-proxmox.md)
+- Incidencias y solucion o estado pendiente: Ningun problema.
+- Siguiente paso: Empezar la fase 5.
+
 
 Anadir una entrada con esta estructura en cada sesion. El historial de
 GitHub registra los commits; no hace falta incluir el hash del propio

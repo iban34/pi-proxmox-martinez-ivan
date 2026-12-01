@@ -15,7 +15,7 @@ Descargar ISO de proxmox, crear VM sin el instalador y configurar VM de la sigui
     - Adaptador 1 NAT
     - Adaptador 2 Host-Only
 
-Una vez configurada la maquina se inserta la ISO de proxmox,en la instalcion sera asignara el hostname como pve-martinez.lab.test y la interfaz de gestion nic0/vmbr0 (10.0.2.15).
+Una vez configurada la maquina se inserta la ISO de proxmox, en la instalcion sera asignara el hostname como pve-martinez.lab.test y la interfaz de gestion nic0/vmbr0 (10.0.2.15).
 
 Una vez instalado se configura para que responda a la red Host-Only y configurar los adaptadores de red.
 - En /etc/hosts cambiar segunda linea y poner:
@@ -130,6 +130,73 @@ Comprobar rol y permisos de demo2-lectura:
 - pveum user permissions demo2-lectura --path /nodes/pve-martinez
 
 (Captura de pantalla con proceso en 3-3.4 Creacion de usuario y administracion de permisos terminal.png)
+
+- Punto 4
+
+Por ultimo hay que tener un directorio preparado para copias de seguridad:
+
+- mkdir -p /var/lib/pi-backups
+- findmnt -T /var/lib/pi-backups
+- df -h /var/lib/pi-backups
+
+(Captura de pantalla con proceso en 4-1 Directorio de copias creado)
+
+Despues de crear el directorio en la maquina toca asignar ese espacio desde proxmox a las copias de seguridad.
+
+Datacenter-Storage-Add-Directory
+
+Id: pi-copias
+Directory: /var/lib/pi-backups
+Storage: Backup
+Nodes: pve-martinez
+Mantener marcado Enable y desmarcado Shared.
+
+Para comprobar que se ha asignado correctamente, en la maquina fisica.
+
+- pvesm status
+
+Deberia de salir los 2 creados con el nodo y el se acaba de crear en estado activo.
+
+(Captura de pantalla con proceso en 4-2.1 Directorio dentro de proxmox.png y comprobacion en 4-2.2 Comprobacion en maquina)
+
+Lo siguiente sera añadir un nuevo disco a la maquina, antes de apagarla guardar el resultado del comando:
+
+Saldra el disco con sus particiones: - lsblk
+
+(Captura de pantalla con proceso en 4-3.1 Primer estado de comando lsblk.png)
+
+Lo siguiente es apagar la maquina y añadir un nuevo disco de 20 GB, en la Configuracion de la maquina y Almacenamiento.
+
+(Captura de pantalla con proceso en 4-3.2 Creacion de nuevo disco)
+
+Al volver ha encender la maquina, volver a repetir el comando lsblk e indentificar el nuevo disco, en mi caso se llama sdb.
+
+(Captura de pantalla con proceso en 4-3.3 Segundo estado de comando lsblk)
+
+Ahora desde proxmox se formateara este nuevo disco, pve-martinez - Disk, aqui dentro tendra que salir el nuevo disco sin ningun espacio asignado o sin usar.
+
+Una vez comprobado que esta sin usar, en el mismo aparado de Disk - Directory - Create:Directory
+
+Disk: El recien creado sdb
+FileSystem: ext4
+Name: copias-disco
+
+(Captura de pantalla con proceso en 4-3.4 Formateo desde proxmox.png)
+
+Una vez formateado se realiza el comando lbslk para comprobar el estado.
+
+En proxmox Datacenter - Storage tendra que salir este nuevo directorio, se modifica y se cambia el contendio de este a solo Backups y (si no esta) se limita solo al nodo pve-martinez.
+
+(Captura de pantalla con proceso en 4-3.5 Tercer estado del comando lsblk y en proxmox 4-3.6 Comprobacion y modificacion en proxmox)
+
+Realizar comandos de comprobacion pero con nuevo nombre:
+
+- lsblk -f
+- findmnt --mountpoint /mnt/pve/copias-disco
+- df -h /mnt/pve/copias-disco
+- pvesm status
+
+(Captura de pantalla con proceso en 4-3.7 Comandos con nuevo nombre)
 
 ## Evidencias
 Captura de proxmox funcionando y configuracion en evidencias-03-Intalacion-Proxmox.
